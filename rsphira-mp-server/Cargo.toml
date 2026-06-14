@@ -1,0 +1,31 @@
+[package]
+name = "rsphira-mp-server"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "rsphira-mp-server"
+path = "src/main.rs"
+
+[[bin]]
+name = "validation-server"
+path = "src/bin/validation_server.rs"
+
+[[bin]]
+name = "phira-server"
+path = "src/bin/phira_server.rs"
+
+[dependencies]
+rsphira-mp-common = { path = "../rsphira-mp-common" }
+tokio = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+dashmap = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+reqwest = { version = "0.12", features = ["json"] }
+uuid = { version = "1.11", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+rand = "0.8"
